@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Bank Assafa — Design tokens
+   Concept : « Héritage marocain. Vision nouvelle. »
+   VOICE   institutionnel, épuré, minimaliste : du blanc partout
+   IDEA    la clarté d'une banque participative : fond blanc, vert Assafa, traits fins
+   PICTURE la vidéo Assafa Showroom et les photographies réelles de la banque
+   COLOUR  blanc, vert Assafa #009B7B (logo), anthracite, gris clairs
+   TYPE    Cormorant Garamond (titres) + Manrope (texte) / Noto Naskh + IBM Plex Sans Arabic
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Couleurs de marque (issues du logo vectoriel) */
+  --brand: #009B7B;          /* vert du logo : aplats, icônes, éléments graphiques */
+  --brand-ink: #00785F;      /* vert lisible sur blanc (contraste 5,4:1) : liens, boutons */
+  --brand-strong: #005E4A;   /* survol */
+  --brand-deep: #00473A;
+  --brand-tint: #EEF7F4;     /* teinte très légère : pastilles, icônes */
+  --brand-tint-2: #D7EEE7;
+
+  /* Neutres */
+  --white: #FFFFFF;
+  --ink: #1E2427;
+  --ink-soft: #586164;
+  --muted: #8A9396;
+  --line: #E6EAE9;
+  --line-strong: #CCD4D2;
+
+  /* Rôles */
+  --bg: var(--white);
+  --surface: var(--white);
+  --btn-bg: var(--brand-ink);
+  --btn-bg-hover: var(--brand-strong);
+  --btn-ink: var(--white);
+  --focus: #0B63CE;
+  --danger: #B42318;
+  --success: #027A48;
+
+  /* Typographie */
+  --font-display: "Cormorant Garamond", "Noto Naskh Arabic", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-hero: clamp(2.8rem, 1.6rem + 4.8vw, 5.6rem);
+  --fs-h2: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+  --fs-h3: clamp(1.45rem, 1.2rem + .9vw, 1.85rem);
+  --fs-lead: clamp(1.06rem, 1rem + .3vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+
+  /* Espace, rayons, ombres, mouvement */
+  --gutter: max(5vw, 16px);
+  --maxw: 1240px;
+  --section-y: clamp(72px, 9vw, 136px);
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --arch: 999px 999px 16px 16px;
+  --shadow-1: 0 1px 2px rgb(16 24 40 / .04), 0 10px 28px -18px rgb(16 24 40 / .22);
+  --shadow-2: 0 28px 56px -28px rgb(16 24 40 / .32);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: .3s;
+
+  /* Motif koufique / zellige au trait (data-URI, aucun appel réseau) */
+  --zellige-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23009B7B' stroke-opacity='.14' stroke-width='.8'%3E%3Crect x='13' y='13' width='22' height='22'/%3E%3Crect x='13' y='13' width='22' height='22' transform='rotate(45 24 24)'/%3E%3Cpath d='M0 0l13 13M48 0L35 13M0 48l13-13M48 48L35 35M24 0v8.4M24 48v-8.4M0 24h8.4M48 24h-8.4'/%3E%3C/svg%3E");
+}
+
+:lang(ar) {
+  --font-display: "Noto Naskh Arabic", "IBM Plex Sans Arabic", serif;
+  --font-body: "IBM Plex Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif;
+  --fs-hero: clamp(2.4rem, 1.5rem + 4vw, 4.6rem);
+  --fs-h2: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+}

@@ -1,0 +1,144 @@
+<!-- Devenir client : ouverture de compte à distance avec Assafa Mobile + rappel -->
+<dialog class="dialog" id="dlg-onboard" aria-labelledby="dlg-onboard-t">
+  <div class="dialog__inner">
+    <div class="dialog__head">
+      <h2 id="dlg-onboard-t" data-i18n="onb.title">Ouvrez votre compte à distance</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer" data-i18n-attr="aria-label:a11y.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="lead" data-i18n="onb.lead">Ouvrez votre compte bancaire participatif en ligne avec l'application Assafa Mobile, en quatre étapes.</p>
+    <ol class="step-list">
+      <li><strong data-i18n="onb.s1.t">Téléchargez Assafa Mobile</strong><span data-i18n="onb.s1.d">Cliquez sur « Devenir client » et complétez le formulaire.</span></li>
+      <li><strong data-i18n="onb.s2.t">Validez votre identité</strong><span data-i18n="onb.s2.d">Scannez votre CIN ou votre identité numérique.</span></li>
+      <li><strong data-i18n="onb.s3.t">Choisissez votre pack</strong><span data-i18n="onb.s3.d">Et l'agence qui vous accompagnera.</span></li>
+      <li><strong data-i18n="onb.s4.t">Signez vos contrats</strong><span data-i18n="onb.s4.d">Votre demande est finalisée.</span></li>
+    </ol>
+    <div class="store-btns">
+      <a class="store-btn" href="https://apps.apple.com/fr/app/assafa-mobile/id1263972077" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg><span><small data-i18n="store.ios.s">Télécharger sur</small><strong>App Store</strong></span></a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.bankassafaa.main" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span><small data-i18n="store.and.s">Disponible sur</small><strong>Google Play</strong></span></a>
+    </div>
+    <hr>
+    <h3 data-i18n="onb.cb.title">Vous préférez être accompagné ?</h3>
+    <p class="small" data-i18n="onb.cb.lead">Laissez vos coordonnées : un conseiller vous rappelle pour préparer votre ouverture de compte, ou prenez rendez-vous dans l'agence de votre choix.</p>
+    <form class="form" data-form="callback" novalidate>
+      <div class="form__row form__row--2">
+        <div class="field"><label for="cb-name"><span data-i18n="f.fullname">Nom et prénom</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="cb-name" name="name" autocomplete="name" required><p class="field__error" id="cb-name-err"></p></div>
+        <div class="field"><label for="cb-phone"><span data-i18n="f.phone">Téléphone portable</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" data-validate="phone" required><p class="field__error" id="cb-phone-err"></p></div>
+      </div>
+      <div class="field"><label for="cb-city"><span data-i18n="f.city">Ville</span><span class="req" aria-hidden="true">*</span></label><select class="select" id="cb-city" name="city" data-cities required></select><p class="field__error" id="cb-city-err"></p></div>
+      <label class="check"><input type="checkbox" name="consent" id="cb-consent" required><span data-i18n="f.consent">J'ai lu et j'accepte les conditions générales d'utilisation figurant sur les mentions légales, notamment la mention relative à la protection des données personnelles.</span></label>
+      <p class="field__error" id="cb-consent-err"></p>
+      <p class="legal" data-i18n="f.cndp">Conformément à la loi 09-08, vous disposez d'un droit d'accès, de rectification et d'opposition au traitement de vos données personnelles. Ce traitement est autorisé sous le numéro A-GC-315/2020.</p>
+      <div class="sim__ctas">
+        <button class="btn" type="submit" data-i18n="onb.cb.submit">Être rappelé</button>
+        <button class="btn btn--ghost" type="button" data-open="dlg-rdv" data-rdv-topic="account" data-i18n="cta.rdv">Prendre rendez-vous</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Espace client -->
+<dialog class="dialog" id="dlg-access" aria-labelledby="dlg-access-t">
+  <div class="dialog__inner">
+    <div class="dialog__head">
+      <h2 id="dlg-access-t" data-i18n="acc.title">Accéder à votre espace client</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer" data-i18n-attr="aria-label:a11y.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="lead" data-i18n="acc.lead">Consultez vos comptes et effectuez vos opérations en ligne avec AssafaNet, ou depuis votre téléphone avec Assafa Mobile.</p>
+    <a class="btn btn--block" href="https://assafanet.bankassafa.com/client/login/auth"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="acc.net">Se connecter à AssafaNet</span></a>
+    <div class="store-btns">
+      <a class="store-btn" href="https://apps.apple.com/fr/app/assafa-mobile/id1263972077" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg><span><small data-i18n="store.ios.s">Télécharger sur</small><strong>App Store</strong></span></a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.bankassafaa.main" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span><small data-i18n="store.and.s">Disponible sur</small><strong>Google Play</strong></span></a>
+    </div>
+    <div class="notice"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><p><span data-i18n="acc.note">Ne communiquez jamais vos identifiants ni vos codes, par téléphone, e-mail, SMS ou QR code.</span> <a href="https://www.bankassafa.com/fr/guide-securite-application-mobile" data-i18n="acc.guide">Lire le guide de sécurité</a></p></div>
+  </div>
+</dialog>
+
+<!-- Demande de financement -->
+<dialog class="dialog" id="dlg-lead" aria-labelledby="dlg-lead-t">
+  <div class="dialog__inner">
+    <div class="dialog__head">
+      <h2 id="dlg-lead-t" data-i18n="lead.title">Votre demande de financement</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer" data-i18n-attr="aria-label:a11y.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <dl class="summary" data-sim-summary></dl>
+    <form class="form" data-form="lead" novalidate>
+      <input type="hidden" name="product" data-sim-field="product">
+      <input type="hidden" name="price" data-sim-field="price">
+      <input type="hidden" name="down" data-sim-field="down">
+      <input type="hidden" name="duration" data-sim-field="duration">
+      <div class="form__row form__row--2">
+        <div class="field"><label for="ld-first"><span data-i18n="f.first">Prénom</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="ld-first" name="firstname" autocomplete="given-name" required><p class="field__error" id="ld-first-err"></p></div>
+        <div class="field"><label for="ld-last"><span data-i18n="f.last">Nom</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="ld-last" name="lastname" autocomplete="family-name" required><p class="field__error" id="ld-last-err"></p></div>
+      </div>
+      <div class="form__row form__row--2">
+        <div class="field"><label for="ld-phone"><span data-i18n="f.phone">Téléphone portable</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="ld-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" data-validate="phone" required><p class="field__error" id="ld-phone-err"></p></div>
+        <div class="field"><label for="ld-email"><span data-i18n="f.email">E-mail</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="ld-email" name="email" type="email" autocomplete="email" required><p class="field__error" id="ld-email-err"></p></div>
+      </div>
+      <div class="form__row form__row--2">
+        <div class="field"><label for="ld-city"><span data-i18n="f.city">Ville</span><span class="req" aria-hidden="true">*</span></label><select class="select" id="ld-city" name="city" data-cities required></select><p class="field__error" id="ld-city-err"></p></div>
+        <div class="field"><label for="ld-status"><span data-i18n="f.status">Situation professionnelle</span><span class="req" aria-hidden="true">*</span></label>
+          <select class="select" id="ld-status" name="status" required>
+            <option value="" data-i18n="f.choose">Sélectionner</option>
+            <option value="salarie" data-i18n="f.st.employee">Salarié</option>
+            <option value="fonctionnaire" data-i18n="f.st.civil">Fonctionnaire</option>
+            <option value="commercant" data-i18n="f.st.trader">Commerçant</option>
+            <option value="liberal" data-i18n="f.st.liberal">Profession libérale</option>
+            <option value="dirigeant" data-i18n="f.st.ceo">Dirigeant de société</option>
+            <option value="mre" data-i18n="f.st.mre">Marocain résidant à l'étranger</option>
+            <option value="autre" data-i18n="f.st.other">Autre</option>
+          </select><p class="field__error" id="ld-status-err"></p></div>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" id="ld-consent" required><span data-i18n="f.consent">J'ai lu et j'accepte les conditions générales d'utilisation figurant sur les mentions légales, notamment la mention relative à la protection des données personnelles.</span></label>
+      <p class="field__error" id="ld-consent-err"></p>
+      <p class="legal" data-i18n="f.cndp">Conformément à la loi 09-08, vous disposez d'un droit d'accès, de rectification et d'opposition au traitement de vos données personnelles. Ce traitement est autorisé sous le numéro A-GC-315/2020.</p>
+      <button class="btn btn--block" type="submit" data-i18n="lead.submit">Envoyer ma demande</button>
+      <p class="small" data-i18n="lead.note">Sans engagement : un conseiller étudie votre projet et vous recontacte.</p>
+    </form>
+  </div>
+</dialog>
+
+<!-- Prise de rendez-vous -->
+<dialog class="dialog" id="dlg-rdv" aria-labelledby="dlg-rdv-t">
+  <div class="dialog__inner">
+    <div class="dialog__head">
+      <h2 id="dlg-rdv-t" data-i18n="rdv.title">Prendre rendez-vous</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer" data-i18n-attr="aria-label:a11y.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="form" data-form="rdv" novalidate>
+      <div class="form__row form__row--2">
+        <div class="field"><label for="rdv-agency"><span data-i18n="rdv.agency">Agence</span><span class="req" aria-hidden="true">*</span></label><select class="select" id="rdv-agency" name="agency" data-agency-select required></select><p class="field__error" id="rdv-agency-err"></p></div>
+        <div class="field"><label for="rdv-topic"><span data-i18n="rdv.topic">Objet du rendez-vous</span><span class="req" aria-hidden="true">*</span></label>
+          <select class="select" id="rdv-topic" name="topic" required>
+            <option value="" data-i18n="f.choose">Sélectionner</option>
+            <option value="account" data-i18n="rdv.t.account">Ouverture de compte</option>
+            <option value="home" data-i18n="rdv.t.home">Financement immobilier</option>
+            <option value="auto" data-i18n="rdv.t.auto">Financement automobile</option>
+            <option value="savings" data-i18n="rdv.t.savings">Dépôt d'investissement</option>
+            <option value="takaful" data-i18n="rdv.t.takaful">Assurance Takaful</option>
+            <option value="pro" data-i18n="rdv.t.pro">Projet professionnel</option>
+          </select><p class="field__error" id="rdv-topic-err"></p></div>
+      </div>
+      <div class="field"><label for="rdv-date"><span data-i18n="rdv.date">Date souhaitée</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="rdv-date" name="date" type="date" data-validate="workday" required><p class="field__hint" data-i18n="rdv.hint">Du lundi au vendredi. Votre conseiller vous contacte pour confirmer l'horaire.</p><p class="field__error" id="rdv-date-err"></p></div>
+      <fieldset class="field" style="border:0;padding:0;margin:0">
+        <legend data-i18n="rdv.slot">Créneau souhaité</legend>
+        <div class="slots" data-slots>
+          <label class="slot"><input type="radio" name="slot" value="09:00" required><span>09:00</span></label>
+          <label class="slot"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+          <label class="slot"><input type="radio" name="slot" value="11:00"><span>11:00</span></label>
+          <label class="slot"><input type="radio" name="slot" value="12:00"><span>12:00</span></label>
+          <label class="slot"><input type="radio" name="slot" value="14:30"><span>14:30</span></label>
+          <label class="slot"><input type="radio" name="slot" value="15:30"><span>15:30</span></label>
+        </div>
+        <p class="field__error" id="rdv-slot-err"></p>
+      </fieldset>
+      <div class="form__row form__row--2">
+        <div class="field"><label for="rdv-name"><span data-i18n="f.fullname">Nom et prénom</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="rdv-name" name="name" autocomplete="name" required><p class="field__error" id="rdv-name-err"></p></div>
+        <div class="field"><label for="rdv-phone"><span data-i18n="f.phone">Téléphone portable</span><span class="req" aria-hidden="true">*</span></label><input class="input" id="rdv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" data-validate="phone" required><p class="field__error" id="rdv-phone-err"></p></div>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" id="rdv-consent" required><span data-i18n="f.consent">J'ai lu et j'accepte les conditions générales d'utilisation figurant sur les mentions légales, notamment la mention relative à la protection des données personnelles.</span></label>
+      <p class="field__error" id="rdv-consent-err"></p>
+      <p class="legal" data-i18n="f.cndp">Conformément à la loi 09-08, vous disposez d'un droit d'accès, de rectification et d'opposition au traitement de vos données personnelles. Ce traitement est autorisé sous le numéro A-GC-315/2020.</p>
+      <button class="btn btn--block" type="submit" data-i18n="rdv.submit">Demander ce rendez-vous</button>
+    </form>
+  </div>
+</dialog>
