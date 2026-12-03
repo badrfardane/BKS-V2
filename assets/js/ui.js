@@ -34,7 +34,7 @@ window.Assafa = window.Assafa || {};
     btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
     panel.addEventListener("click", (e) => { if (e.target.closest("a, [data-open]")) setOpen(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
-    window.matchMedia("(min-width: 1100px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
+    window.matchMedia("(min-width: 1240px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
   }
 
   /* --- Sélecteur de langue ---------------------------------------------- */

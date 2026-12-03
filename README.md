@@ -32,7 +32,8 @@ assets/js/
   simulator.js                Simulateur Mourabaha (immobilier / automobile)
   agencies.js                 Carte des agences (avec encart Casablanca – Rabat), recherche, géolocalisation
   app.js                      Point d'entrée
-assets/img/brand/             Logos vectoriels (issus des PDF officiels) et emblème
+assets/img/brand/             Logos vectoriels (issus des PDF officiels) : en-tête (emblème au centre),
+                              version empilée (pied de page), emblème seul
 assets/img/photos/            Photographies de Bank Assafa (WebP, plusieurs tailles)
 assets/media/                 Film « Assafa Showroom » (MP4 H.264) et son affiche
 ```
@@ -56,6 +57,7 @@ python3 tools/build.py
 - **Typographie** : Cormorant Garamond pour les titres, Manrope pour le texte. En arabe : Noto Naskh Arabic et IBM Plex Sans Arabic.
 - **Signature** : l'arc, discret, sur le cadre de la vidéo, les photos et les étapes. L'emblème koufique sert aussi de favicon.
 - **Photos** : uniquement des visuels de Bank Assafa (site bankassafa.com, film publicitaire), recadrés et optimisés.
+  La section « Notre engagement » montre le siège de la banque. La photo vient du bandeau de la page « Qui sommes-nous » (572 px de large) : une photo du siège en plus haute définition la rendra plus nette (`assets/img/photos/siege-bank-assafa-572.webp`).
 
 ## Contenus et finance participative
 
