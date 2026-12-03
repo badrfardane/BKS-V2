@@ -66,6 +66,8 @@ python3 tools/build.py
 
 ### ⚠ Paramètres à valider avant la mise en ligne
 
+- **Balise `noindex`** : les deux pages contiennent `<meta name="robots" content="noindex, nofollow">` pour que l'aperçu GitHub Pages ne soit pas indexé. **À retirer avant la mise en production.**
+
 Dans `assets/js/data.js` :
 
 - `A.SIM.home.margin` et `A.SIM.auto.margin` : marge bénéficiaire annuelle de référence servant **uniquement** à estimer les redevances. Elle n'est jamais affichée. Valeurs de démonstration : 5,5 % et 7 %.
