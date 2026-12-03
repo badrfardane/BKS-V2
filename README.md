@@ -18,7 +18,7 @@ Ouvrir ensuite http://localhost:8080. Un serveur HTTP est nécessaire, car la vi
 index.html                    Accueil : vidéo, solutions, simulateur, Assafa Mobile, engagement, agences, actualités
 financement-immobilier.html   Page produit Assafa Sakane : offres, simulateur, étapes, FAQ, demande en ligne
 partials/                     Composants partagés (source unique)
-  header.html                 En-tête : logo, navigation, 6066, langues, espace client, menu mobile
+  header.html                 En-tête : logo toujours centré, navigation, langues, espace client, menu mobile
   footer.html                 Pied de page : contacts, stores, réseaux sociaux, liens institutionnels et légaux
   dialogs.html                Devenir client, Espace client (AssafaNet), Demande de financement, Rendez-vous
   sprite.svg                  Icônes
