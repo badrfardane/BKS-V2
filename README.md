@@ -57,7 +57,7 @@ python3 tools/build.py
 - **Typographie** : Cormorant Garamond pour les titres, Manrope pour le texte. En arabe : Noto Naskh Arabic et IBM Plex Sans Arabic.
 - **Signature** : l'arc, discret, sur le cadre de la vidéo, les photos et les étapes. L'emblème koufique sert aussi de favicon.
 - **Photos** : uniquement des visuels de Bank Assafa (site bankassafa.com, film publicitaire), recadrés et optimisés.
-  La section « Notre engagement » montre le siège de la banque. La photo vient du bandeau de la page « Qui sommes-nous » (572 px de large) : une photo du siège en plus haute définition la rendra plus nette (`assets/img/photos/siege-bank-assafa-572.webp`).
+  La section « Notre engagement » montre le siège de la banque. Photo fournie par Bank Assafa (`assets/img/photos/siege-bank-assafa-630.webp`, 630 px de large). Une version en plus haute définition la rendra plus nette sur les écrans Retina.
 
 ## Contenus et finance participative
 

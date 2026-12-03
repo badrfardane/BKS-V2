@@ -208,7 +208,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* --- Engagement ---------------------------------------------------------- */
 .engage-top { display: grid; gap: 40px; margin-bottom: 64px; }
 .engage-figure { margin: 0; display: grid; gap: 12px; }
-.engage-photo { aspect-ratio: 16 / 9; border-radius: var(--r-lg); }
+.engage-photo { aspect-ratio: 630 / 434; border-radius: var(--r-lg); }
 .engage-intro { display: grid; gap: 24px; align-content: start; }
 .engage-quote { font-family: var(--font-display); font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.3rem); line-height: 1.18; font-weight: 500; }
 :lang(ar) .engage-quote { line-height: 1.6; }
