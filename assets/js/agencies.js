@@ -39,7 +39,6 @@ window.Assafa = window.Assafa || {};
     const status = root.querySelector("[data-ag-status]");
     const search = root.querySelector("[data-ag-search]");
     const mapBox = root.querySelector("[data-ag-map]");
-    const card = root.querySelector("[data-ag-card]");
     const data = A.AGENCIES;
     const state = { q: "", origin: null, active: "casa-abdelmoumen" };
     const t = (k, v) => A.i18n.t(k, v);
@@ -82,7 +81,7 @@ window.Assafa = window.Assafa || {};
       <text class="map-city map-sea-label" x="70" y="330" font-style="italic" data-sea="atl"></text>
       <text class="map-city map-sea-label" x="500" y="30" font-style="italic" data-sea="med"></text>
       <g data-labels></g><g data-pins></g>`;
-    mapBox.insertBefore(svg, card);
+    mapBox.appendChild(svg);
     const pinsG = svg.querySelector("[data-pins]");
     const labelsG = svg.querySelector("[data-labels]");
 
@@ -143,40 +142,43 @@ window.Assafa = window.Assafa || {};
       }
       pinsG.querySelectorAll(".map-pin").forEach((g) => g.classList.toggle("is-dim", !visibleCities.has(g.dataset.city)));
       if (r.length && !ids.has(state.active)) select(r[0].id, false);
-      else if (!r.length) card.hidden = true;
       else select(state.active, false);
     }
 
-    function itemHTML(a) {
-      return `<li class="agency-item"><button type="button" data-id="${a.id}" aria-current="${a.id === state.active}">
-        <strong>${esc(agencyName(a))}</strong>
-        <span class="small">${esc(a.address)}</span>
-        ${a.dist != null ? `<span class="dist">${t("ag.km", { d: A.i18n.fmtNumber(a.dist, a.dist < 10 ? 1 : 0) })}</span>` : ""}
-      </button></li>`;
-    }
+    /* Itinéraires : Google Maps à partir de l'adresse de l'agence ;
+       Waze à partir de sa position GPS (carte officielle), ou de l'adresse si la position est estimée */
+    const gmapsURL = (a) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(`Bank Assafa, ${a.address}, ${a.city}, Maroc`);
+    /* Adresses simplifiées pour la recherche Waze des agences sans position GPS officielle */
+    const NAV = { "safi": "Avenue Kennedy, Plateau, Safi", "marrakech-gueliz": "172 Avenue Abdelkrim El Khattabi, Guéliz, Marrakech", "sale-al-jadida": "Avenue Atlas, Sala Al Jadida, Salé" };
+    const wazeURL = (a) => a.approx
+      ? "https://waze.com/ul?q=" + encodeURIComponent(`${NAV[a.id] || a.address + ", " + a.city}, Maroc`) + "&navigate=yes"
+      : `https://waze.com/ul?ll=${a.lat},${a.lon}&navigate=yes`;
 
     function phonesHTML(a) {
       return a.phone.split("·").map((p) => {
         const s = p.trim(); const tel = "+212" + s.split("/")[0].replace(/\D/g, "").replace(/^0/, "");
         return `<a href="tel:${tel}" class="ltr">${esc(s)}</a>`;
-      }).join("<br>");
+      }).join('<span aria-hidden="true"> · </span>');
     }
 
-    function renderCard() {
-      const a = data.find((d) => d.id === state.active);
-      if (!a) { card.hidden = true; return; }
-      const dest = a.approx ? `destination=${encodeURIComponent("Bank Assafa " + a.address + ", " + a.city)}` : `destination=${a.lat},${a.lon}`;
-      card.innerHTML = `
-        <h3>${esc(agencyName(a))}</h3>
-        <div class="agency-card__meta">
-          <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(a.address)}, ${esc(cityName(a))}</span></p>
-          <p><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>${phonesHTML(a)}</span></p>
+    function itemHTML(a) {
+      const name = esc(agencyName(a));
+      return `<li class="agency-item" data-item="${a.id}">
+        <button type="button" class="agency-item__head" data-id="${a.id}" aria-current="${a.id === state.active}">
+          <strong>${name}</strong>
+          <span class="small">${esc(a.address)}</span>
+          ${a.dist != null ? `<span class="dist">${t("ag.km", { d: A.i18n.fmtNumber(a.dist, a.dist < 10 ? 1 : 0) })}</span>` : ""}
+        </button>
+        <div class="agency-item__body">
+          <p class="agency-item__tel"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>${phonesHTML(a)}</span></p>
+          <div class="agency-item__actions">
+            <span class="agency-item__label">${t("ag.route")}</span>
+            <a class="mini-btn" href="${gmapsURL(a)}" target="_blank" rel="noopener" aria-label="${esc(t("ag.route.g", { n: agencyName(a) }))}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+            <a class="mini-btn" href="${wazeURL(a)}" target="_blank" rel="noopener" aria-label="${esc(t("ag.route.w", { n: agencyName(a) }))}"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Waze</a>
+            <button type="button" class="mini-btn mini-btn--solid" data-open="dlg-rdv" data-agency="${a.id}" aria-label="${esc(t("ag.rdv.for", { n: agencyName(a) }))}"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>${t("ag.rdv.short")}</button>
+          </div>
         </div>
-        <div class="agency-card__ctas">
-          <button type="button" class="btn btn--sm" data-open="dlg-rdv" data-agency="${a.id}">${t("ag.rdv")}</button>
-          <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&${dest}" target="_blank" rel="noopener">${t("ag.route")}</a>
-        </div>`;
-      card.hidden = false;
+      </li>`;
     }
 
     function select(id, fromUser) {
@@ -185,12 +187,12 @@ window.Assafa = window.Assafa || {};
       const cl = a && clusterOf(a);
       pinsG.querySelectorAll(".map-pin").forEach((g) => g.classList.toggle("is-active", !!cl && g.dataset.city === cl.fr));
       list.querySelectorAll("button[data-id]").forEach((b) => b.setAttribute("aria-current", String(b.dataset.id === id)));
-      const item = list.querySelector(`button[data-id="${id}"]`);
+      list.querySelectorAll("[data-item]").forEach((li) => li.classList.toggle("is-active", li.dataset.item === id));
+      const item = list.querySelector(`[data-item="${id}"]`);
       if (item && fromUser) {
         const top = item.offsetTop - list.offsetTop - 40;
         if (top < list.scrollTop || top > list.scrollTop + list.clientHeight - item.offsetHeight) list.scrollTo({ top, behavior: "smooth" });
       }
-      renderCard();
     }
 
     function selectCity(city) {

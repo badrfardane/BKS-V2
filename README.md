@@ -74,13 +74,14 @@ Dans `assets/js/data.js` :
 
 - `A.SIM.home.margin` et `A.SIM.auto.margin` : marge bénéficiaire annuelle de référence servant **uniquement** à estimer les redevances. Elle n'est jamais affichée. Valeurs de démonstration : 5,5 % et 7 %.
 - Les bornes des simulateurs : durées de 5 à 25 ans en immobilier et de 1 à 5 ans en automobile, apport maximal, seuil d'endettement de 40 %.
-- Trois agences sont absentes de la carte Google « Bank Assafa - Agences » et ont été placées d'après leur adresse : Safi, Marrakech Guéliz et Salé Al Jadida (`approx: true`). Pour elles, le lien « Itinéraire » cherche l'adresse.
+- Trois agences sont absentes de la carte Google « Bank Assafa - Agences » et ont été placées d'après leur adresse : Safi, Marrakech Guéliz et Salé Al Jadida (`approx: true`). Pour elles, le bouton Waze lance une recherche par adresse simplifiée (table `NAV` dans `assets/js/agencies.js`).
 - Inversement, quatre agences présentes sur cette carte Google ne figurent pas dans la liste officielle et n'ont pas été reprises : Bourgogne, Driss Harti, Takadoum et Salé El Karia.
 
 ## Conversion
 
 - **Simulateur Mourabaha** : redevance mensuelle, nombre de redevances, montant financé, total, part des revenus consacrée aux redevances (engagements en cours compris). Il préremplit la demande de financement.
 - **Formulaires** : demande de financement (dialogue et page produit), rendez-vous (40 agences groupées par ville, jours ouvrés), rappel conseiller, newsletter. Ils reprennent la mention CNDP (autorisation A-GC-315/2020).
+- **Agences** : chaque agence de la liste affiche ses téléphones (cliquables) et trois boutons. « Google Maps » lance l'itinéraire à partir de l'adresse de l'agence. « Waze » le lance à partir de sa position GPS sur la carte officielle. « Rendez-vous » ouvre le formulaire avec l'agence présélectionnée.
 - **Devenir client** : ouverture de compte à distance avec Assafa Mobile en 4 étapes, avec liens vers l'App Store et Google Play.
 - **Espace client** : AssafaNet et Assafa Mobile. Le site ne demande aucun identifiant.
 - **Contact** : 6066 et 05 29 04 04 44, cliquables, dans l'en-tête, le menu mobile, la section professionnels et le pied de page.
